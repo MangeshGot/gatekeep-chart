@@ -1,7 +1,7 @@
 frontend:
   name: gatekeep-frontend
   replicas: 2
-  image: mangeshforstudy/gatekeep-frontend
+  image: gatekeep-frontend
   tag: 1.1.0-build.14
   aws_repo_url: 570197775598.dkr.ecr.us-east-1.amazonaws.com
   service_type: NodePort
@@ -9,7 +9,7 @@ frontend:
 backend:
   name: gatekeep-api
   replicas: 2
-  image: mangeshforstudy/gatekeep-api
+  image: gatekeep-api
   tag: 1.1.0-build.14
   aws_repo_url: 570197775598.dkr.ecr.us-east-1.amazonaws.com
   service_type: NodePort
@@ -22,6 +22,8 @@ db:
   password: "8AyD>i9L-}=BFkG6n1=:"
   name: "gatekeep_db"
 
-  jwt:
-    secret: "super_secret_key_change_me_in_production_12345"
-    expiresIn: "24h"
+jwt:
+  secret: "super_secret_key_change_me_in_production_12345"
+  expiresIn: "24h"
+
+
