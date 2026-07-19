@@ -19,7 +19,8 @@ spec:
           image: {{ .Values.frontend.aws_repo_url }}/{{ .Values.frontend.image }}:{{ .Values.frontend.tag }}
           imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: {{ .Values.frontend.containerPort }}
+
 
              
           

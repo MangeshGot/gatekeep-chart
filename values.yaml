@@ -5,6 +5,8 @@ frontend:
   tag: 1.1.0-build.14
   aws_repo_url: 570197775598.dkr.ecr.us-east-1.amazonaws.com
   service_type: NodePort
+  servicePort: 8080
+  containerPort: 80
 
 backend:
   name: gatekeep-api
@@ -25,5 +27,13 @@ db:
 jwt:
   secret: "super_secret_key_change_me_in_production_12345"
   expiresIn: "24h"
+
+ingress:
+  enabled: true
+  className: "alb"
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+
 
 
