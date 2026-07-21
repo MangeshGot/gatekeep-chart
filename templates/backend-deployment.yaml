@@ -19,21 +19,21 @@ spec:
           ports:
             - containerPort: {{ .Values.backend.containerPort }}
           env:
-            - name: PORT
-              value: {{ .Values.backend.containerPort | quote }}
-            - name: DB_HOST
-              value: {{ .Values.db.host | quote }}
-            - name: DB_PORT
-              value: {{ .Values.db.port | quote }}
-            - name: DB_USER
-              value: {{ .Values.db.user | quote }}
-            - name: DB_PASSWORD
-              value: {{ .Values.db.password | quote }}
-            - name: DB_NAME
-              value: {{ .Values.db.name | quote }}
-            - name: JWT_SECRET
-              value: {{ .Values.jwt.secret | quote }}
-            - name: JWT_EXPIRES_IN
-              value: {{ .Values.jwt.expiresIn | quote }}
-
+          - name: DB_PORT
+          value: {{ .Values.db.port | quote }}
+          - name: DB_USER
+          value: {{ .Values.db.user | quote }}
+          - name: DB_NAME
+          value: {{ .Values.db.name | quote }}
+          # Pull host and password directly from the Kubernetes Secret created by ESO
+          - name: DB_HOST
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.externalSecret.k8sSecretName }}
+              key: host
+              - name: DB_PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                  name: {{ .Values.externalSecret.k8sSecretName }}
+                  key: password
             
