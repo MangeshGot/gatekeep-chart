@@ -17,16 +17,22 @@ backend:
   service_type: NodePort
   containerPort: 5000
 
+# Configuration for External Secrets Operator
+externalSecret:
+  enabled: true
+  secretStoreName: aws-secret-manager-store
+  awsSecretName: myawssecrete # Name of the secret in AWS Secrets Manager
+  k8sSecretName: gatekeep-db-credentials # Name of the Kubernetes Secret to generate
+
 db:
-  host: "gatekeep-db-mysql.c05qe4y2yvys.us-east-1.rds.amazonaws.com"
   port: "3306"
   user: "admin"
-  password: "8AyD>i9L-}=BFkG6n1=:"
   name: "gatekeep_db"
+  # 'host' and 'password' will be injected dynamically via ESO
 
 jwt:
-  secret: "super_secret_key_change_me_in_production_12345"
   expiresIn: "24h"
+  # 'secret' can also be pulled from AWS Secrets Manager if stored there
 
 ingress:
   enabled: true
@@ -34,6 +40,3 @@ ingress:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-
-
-
